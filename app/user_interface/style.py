@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2027 Aditya Kumar
+
 from dataclasses import asdict, dataclass
 from math import ceil
 from string import Template

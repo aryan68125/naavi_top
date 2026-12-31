@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2027 Aditya Kumar
+
 from pathlib import Path
 from time import time
 

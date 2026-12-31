@@ -16,6 +16,7 @@ cp -r main.py data_models gpu_reading third_party user_interface "$box/usr/share
 install -D packaging/gpu-monitor "$box/usr/bin/gpu-monitor"
 install -D packaging/gpu-monitor.desktop "$box/usr/share/applications/gpu-monitor.desktop"
 install -D packaging/gpu-monitor.svg "$box/usr/share/icons/hicolor/scalable/apps/gpu-monitor.svg"
+install -D packaging/copyright "$box/usr/share/doc/gpu-monitor/copyright"
 
 # 3. clean up, and set the rights: everybody may read, only the start script can be run
 find "$box" -name __pycache__ -prune -exec rm -r {} +

@@ -163,7 +163,15 @@ Build the package and install it:
 
 ```bash
 sh packaging/build_deb.sh
-sudo apt install ./build/gpu-monitor_1.0.0_all.deb
+sudo apt install ./build/gpu-monitor_*_all.deb
 ```
 
 Raise `Version` in [`app/packaging/control`](app/packaging/control) for every release. Otherwise `apt` treats the new package as already installed.
+
+## License
+
+Copyright (C) 2027 Aditya Kumar
+
+GPU Monitor is free software under the [GNU General Public License, version 3 or later](LICENSE).
+
+The included [`pynvml.py`](app/third_party/pynvml.py) is NVIDIA's code, under the BSD-3-Clause license.
