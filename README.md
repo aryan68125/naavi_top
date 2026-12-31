@@ -57,7 +57,7 @@ If this prints a table with your GPU, continue. If not, install the NVIDIA drive
 Download the `.deb` file from the [latest release](https://github.com/aryan68125/naavi_top/releases/latest), or run:
 
 ```bash
-wget https://github.com/aryan68125/naavi_top/releases/download/v1.0.0/gpu-monitor_1.0.0_all.deb
+wget https://github.com/aryan68125/naavi_top/releases/download/v1.0.1/gpu-monitor_1.0.1_all.deb
 ```
 
 ### 3. Install
@@ -65,7 +65,7 @@ wget https://github.com/aryan68125/naavi_top/releases/download/v1.0.0/gpu-monito
 Run this in the folder where the file is. A browser usually saves it in `Downloads`.
 
 ```bash
-sudo apt install ./gpu-monitor_1.0.0_all.deb
+sudo apt install ./gpu-monitor_1.0.1_all.deb
 ```
 
 Keep the `./` at the start. It tells `apt` to install a file. `apt` also installs the libraries the application needs.
