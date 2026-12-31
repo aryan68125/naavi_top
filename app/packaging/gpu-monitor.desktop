@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=GPU Monitor
+Comment=Shows what the NVIDIA GPU is doing
+Exec=gpu-monitor
+Icon=gpu-monitor
+Categories=System;Monitor;

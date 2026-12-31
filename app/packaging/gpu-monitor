@@ -1,0 +1,3 @@
+#!/bin/sh
+# /usr/bin/python3 and not only python3: the Python of an active virtual environment has no PyQt6
+exec /usr/bin/python3 /usr/share/gpu-monitor/main.py

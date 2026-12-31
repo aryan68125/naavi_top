@@ -1,0 +1,53 @@
+from PyQt6.QtCore import QEvent, QPointF, QRectF, Qt
+from PyQt6.QtGui import QColor, QPainter
+from PyQt6.QtWidgets import QToolTip, QWidget
+
+from user_interface.style import DARK
+
+TILE_HEIGHT = 28
+GAP = 3  # empty space between two tiles, in pixels
+
+
+# Green squares like the activity picture on GitHub, with a percentage in every square
+class TileGrid(QWidget):
+    def __init__(self, columns : int):
+        super().__init__()
+        self.theme = DARK
+        self.columns = columns
+        self.tiles = []
+
+    # Every tile is a pair: (percent, text that appears when the mouse is on the tile)
+    def show_tiles(self, tiles : list[tuple[int, str]]):
+        self.tiles = tiles
+        rows = (len(tiles) + self.columns - 1) // self.columns  # rounded up
+        self.setFixedHeight(rows * (TILE_HEIGHT + GAP))
+        self.update()  # tells Qt: please call paintEvent again
+
+    # The place of tile number 0, 1, 2, ... The tiles always fill the whole width of the window
+    def tile_area(self, number : int) -> QRectF:
+        row, column = divmod(number, self.columns)
+        step = (self.width() + GAP) / self.columns
+        return QRectF(column * step, row * (TILE_HEIGHT + GAP), step - GAP, TILE_HEIGHT)
+
+    # Qt calls this method when the tiles have to be drawn
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)  # smooth corners
+        for number, (percent, _) in enumerate(self.tiles):
+            area = self.tile_area(number)
+            painter.setPen(Qt.PenStyle.NoPen)  # no line around the tile
+            painter.setBrush(QColor(self.theme.tile_color(percent)))
+            painter.drawRoundedRect(area, 4, 4)
+            painter.setPen(QColor(self.theme.tile_text_color(percent)))
+            painter.drawText(area, Qt.AlignmentFlag.AlignCenter, f"{percent}%")
+
+    # Qt sends everything that happens to the grid through this method. We only answer one question:
+    # "the mouse is not moving, do you have a help text for this place?"
+    def event(self, event) -> bool:
+        if event.type() == QEvent.Type.ToolTip:
+            for number, (_, text) in enumerate(self.tiles):
+                if self.tile_area(number).contains(QPointF(event.pos())):
+                    QToolTip.showText(event.globalPos(), text, self)
+                    return True
+            QToolTip.hideText()
+        return super().event(event)

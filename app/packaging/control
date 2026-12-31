@@ -1,0 +1,10 @@
+Package: gpu-monitor
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-pyqt6
+Maintainer: Aditya Kumar <you@example.com>
+Description: Shows what the NVIDIA GPU is doing
+ A window with the GPU usage, the VRAM and their history,
+ the cores and the programs that use the GPU right now.
