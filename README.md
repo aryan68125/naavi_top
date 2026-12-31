@@ -52,24 +52,20 @@ nvidia-smi
 
 If this prints a table with your GPU, continue. If not, install the NVIDIA driver first (see [Libraries you may need to install yourself](#libraries-you-may-need-to-install-yourself)).
 
-### 2. Get the source and build the package
+### 2. Download the package
 
-The `.deb` file is not stored in the repository, so build it once:
+Download the `.deb` file from the [latest release](https://github.com/aryan68125/naavi_top/releases/latest), or run:
 
 ```bash
-git clone https://github.com/aryan68125/naavi_top.git
-cd naavi_top/app
-sh packaging/build_deb.sh
+wget https://github.com/aryan68125/naavi_top/releases/download/v1.0.0/gpu-monitor_1.0.0_all.deb
 ```
-
-This creates `build/gpu-monitor_1.0.0_all.deb`. It does not need `sudo`.
-
-If you were given the `.deb` file, skip this step. Put the file in a folder named `build` and run the next command from the folder that contains `build`.
 
 ### 3. Install
 
+Run this in the folder where the file is. A browser usually saves it in `Downloads`.
+
 ```bash
-sudo apt install ./build/gpu-monitor_1.0.0_all.deb
+sudo apt install ./gpu-monitor_1.0.0_all.deb
 ```
 
 Keep the `./` at the start. It tells `apt` to install a file. `apt` also installs the libraries the application needs.
@@ -124,15 +120,11 @@ sudo reboot
 
 ## Update
 
-Get the new code, build and install again:
+Download the newer `.deb` file from the [latest release](https://github.com/aryan68125/naavi_top/releases/latest) and install it over the old one:
 
 ```bash
-git pull
-sh packaging/build_deb.sh
-sudo apt install ./build/gpu-monitor_<new version>_all.deb
+sudo apt install ./gpu-monitor_<new version>_all.deb
 ```
-
-Run these in the `app` folder. The version number comes from [`app/packaging/control`](app/packaging/control).
 
 ## Uninstall
 
@@ -146,17 +138,32 @@ sudo apt remove gpu-monitor
 |---|---|
 | `No NVIDIA GPU can be used on this computer` | Check that `nvidia-smi` works. Install the driver if it does not |
 | `Driver/library version mismatch` | Restart the computer. The driver was updated while running |
-| `Unsupported file ... given on commandline` | Check the file name, and run the command from the folder that contains `build` |
-| `gpu-monitor is already the newest version` | Raise `Version` in `app/packaging/control`, then build again |
+| `Unsupported file ... given on commandline` | Check the file name, and run the command from the folder where you saved the file |
+| `gpu-monitor is already the newest version` | You already have this version. Nothing needs to be done |
 
 ## For developers
 
-Run the application from source, without installing it:
+Get the source:
+
+```bash
+git clone https://github.com/aryan68125/naavi_top.git
+cd naavi_top/app
+```
+
+Run the application without installing it:
 
 ```bash
 sudo apt install python3-pyqt6
-cd app
 /usr/bin/python3 main.py
 ```
 
 Use `/usr/bin/python3`, because a virtual environment cannot see the system's PyQt6.
+
+Build the package and install it:
+
+```bash
+sh packaging/build_deb.sh
+sudo apt install ./build/gpu-monitor_1.0.0_all.deb
+```
+
+Raise `Version` in [`app/packaging/control`](app/packaging/control) for every release. Otherwise `apt` treats the new package as already installed.
