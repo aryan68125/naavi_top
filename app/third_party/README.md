@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Source | [nvidia-ml-py](https://pypi.org/project/nvidia-ml-py/) on PyPI |
-| Version | 12.550.89 |
+| Version | 13.620.70 |
 | Licence | BSD-3-Clause, the text is at the top of the file |
 
 **Why a copy, and not the package `python3-pynvml`?** That package needs a driver that was installed with `apt`. If somebody installed the driver with NVIDIA's own `.run` file, `apt` can't see it and adds parts of a second driver. The two versions don't fit together, and programs can't read the GPU any more.
@@ -18,7 +18,7 @@ To update:
 2. Take the module out of it. Run this in the `app` folder, with the path of your download:
 
    ```bash
-   unzip -p ~/Downloads/nvidia_ml_py-12.550.89-py3-none-any.whl pynvml.py > third_party/pynvml.py
+   unzip -p ~/Downloads/nvidia_ml_py-13.620.70-py3-none-any.whl pynvml.py > third_party/pynvml.py
    ```
 
 3. Change the version in the table above.
