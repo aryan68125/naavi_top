@@ -1,3 +1,40 @@
 #!/bin/sh
+# Starts GPU Monitor and waits until it ends. If Qt or the driver crashes, the whole program is gone at once, and only
+# somebody outside of it can still tell the user
+folder=$(dirname "$0")/..                                    # from git: the folder app
+[ -f "$folder/main.py" ] || folder=/usr/share/gpu-monitor    # installed
+
 # /usr/bin/python3 and not only python3: the Python of an active virtual environment has no PyQt6
-exec /usr/bin/python3 /usr/share/gpu-monitor/main.py
+/usr/bin/python3 "$folder/main.py"
+code=$?
+case $code in
+    0 | 3) exit ;;              # the user has closed the window, or has already seen the error
+    129 | 130 | 143) exit ;;    # ended on purpose: the user has logged out, closed the terminal or pressed Ctrl+C
+    255) exit ;;                # the desktop has ended, so nobody could see a dialog
+esac
+
+answer=$(/usr/bin/python3 "$folder/crash_report.py" $code 2>&1)
+case $? in
+    0 | 3) exit ;;              # the user has seen the error
+    10) exec sh "$0" ;;         # the user wants to start the program again
+esac
+
+# Not even crash_report.py works. This window needs nothing from our program
+text="GPU Monitor closed unexpectedly, because something on your computer is damaged or is being replaced right now.
+
+Exact error:
+Exit code $code
+$(echo "$answer" | tail -n 5)
+
+Possible causes:
+- Your system is installing updates. Wait a few minutes, and start GPU Monitor again.
+- The installation is damaged. Install the package of GPU Monitor again."
+echo "$text" >&2
+if command -v zenity > /dev/null; then
+    zenity --error --no-markup --width=560 --title="GPU Monitor" --text="$text"
+elif command -v kdialog > /dev/null; then
+    kdialog --title "GPU Monitor" --error "$text"
+else
+    xmessage -center -title "GPU Monitor" "$text"
+fi
+exit 0    # the user has seen it. After an update, an older starter can still wait for this one
