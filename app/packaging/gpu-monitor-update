@@ -1,0 +1,11 @@
+#!/bin/sh
+# Installs an update. Only this script runs with admin rights: pkexec starts it after the user has typed the password.
+# The package comes in through the standard input, and $1 is its checksum
+set -e                         # stop at the first error
+export LC_ALL=C                # apt writes in English, so GPU Monitor can explain its errors
+folder=$(mktemp -d)            # a new folder that only the administrator can open
+trap 'rm -r "$folder"' EXIT    # removes the folder at the end
+cat > "$folder/gpu-monitor.deb"
+echo "$1  $folder/gpu-monitor.deb" | sha256sum --check --quiet
+# never remove another program, and wait for up to 60 seconds if another installation is running
+apt-get install --yes --no-remove -o DPkg::Lock::Timeout=60 "$folder/gpu-monitor.deb"

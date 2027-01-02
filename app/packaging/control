@@ -1,9 +1,10 @@
 Package: gpu-monitor
-Version: 1.0.1
+Version: build_deb.sh takes it from version.py
 Section: utils
 Priority: optional
 Architecture: all
 Depends: python3 (>= 3.10), python3-pyqt6
+Recommends: ca-certificates, pkexec, zenity | kdialog | x11-utils
 Maintainer: Aditya Kumar <aryan68125@gmail.com>
 Description: Shows what the NVIDIA GPU is doing
  A window with the GPU usage, the VRAM and their history,
